@@ -1,0 +1,56 @@
+name: arags
+
+services:
+  qdrant:
+    image: qdrant/qdrant:${QDRANT_VERSION:-latest}
+    container_name: arags-qdrant
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+    networks:
+      - arags_network
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: arags-redis
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:6379:6379"
+
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --maxmemory-policy
+      - noeviction
+
+    volumes:
+      - redis_data:/data
+
+    networks:
+      - arags_network
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  qdrant_data:
+    name: arags_qdrant_data
+
+  redis_data:
+    name: arags_redis_data
+
+networks:
+  arags_network:
+    name: arags_network
+    driver: bridge

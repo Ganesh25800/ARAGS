@@ -1,28 +1,312 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Advanced RAG</title>
-  <link rel="stylesheet" href="/static/style.css">
-  <script src="/static/script.js" defer></script>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Advanced Retrieval-Augmented Generation System">
+
+    <title>ARAGS</title>
+    <link rel="icon" type="image/webp" href="/static/logo.webp">
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script src="/static/script.js" defer></script>
+
 </head>
+
 <body>
-  <main class="app">
-    <header class="header"><div class="brand-mark">R</div><div><h1>Advanced RAG</h1><p>Document intelligence workspace</p></div><span class="status"><span class="status-dot"></span> Local</span></header>
-    <section class="conversation" id="conversation" role="log" aria-live="polite" aria-label="Chat messages">
-      <div class="welcome" id="welcome"><div class="welcome-icon">✦</div><h2>Ask your documents anything.</h2><p>Upload a PDF to start building your knowledge workspace. Document search will be available in the next phase.</p></div>
+
+    <!-- Screen 1: Landing Page -->
+
+    <main id="landing-page" class="screen active">
+
+        <div class="landing-content">
+
+            <h1 class="project-name">
+                <img
+                    src="/static/logo.webp"
+                    alt="ARAGS"
+                    class="landing-logo"
+                >
+            </h1>
+
+            <p class="project-description">
+                Advanced Retrieval-Augmented Generation System - Version 1.0
+            </p>
+
+            <button id="get-started-btn" class="primary-button">
+                Get Started
+                <span class="arrow">&rarr;</span>
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- Screen 2: Privacy Notice -->
+
+    <main id="privacy-page" class="screen">
+
+        <div class="privacy-content">
+
+            <svg class="privacy-icon"
+                 xmlns="http://www.w3.org/2000/svg"
+                 width="48"
+                 height="48"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/>
+
+                <path d="m9 12 2 2 4-4"/>
+
+            </svg>
+
+            <h1 class="privacy-title">
+                Before you get started
+            </h1>
+
+            <p class="privacy-description">
+                ARAGS is designed for exploring and testing
+                document-based AI.
+            </p>
+
+            <p class="privacy-description">
+                Your uploaded documents, conversations, and
+                associated data will be automatically removed
+                after <strong>30 minutes of inactivity.</strong>
+            </p>
+
+            <p class="privacy-warning">
+                Please avoid uploading sensitive or
+                confidential documents.
+            </p>
+
+            <button id="got-it-btn" class="primary-button">
+                Got it
+                <span class="arrow">&rarr;</span>
+            </button>
+
+        </div>
+
+    </main>
+
+
+    
+<!-- Screen 3: Chat Page -->
+
+<main id="chat-page" class="screen">
+
+    <!-- Navigation Bar -->
+
+    <header class="chat-navbar">
+
+        <button
+            id="chat-home-btn"
+            class="navbar-brand"
+            aria-label="ARAGS chat"
+        >
+            <img
+                src="/static/logo.webp"
+                alt=""
+                class="navbar-logo"
+            >
+
+            <span>ARAGS</span>
+        </button>
+
+        <nav class="navbar-links">
+
+            <button id="about-btn" class="nav-button">
+                About
+            </button>
+
+            <button id="browse-btn" class="nav-button outlined">
+                Browse Free Documents
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Chat Workspace -->
+
+    <section class="chat-workspace">
+
+        <div id="chat-messages"
+             class="chat-messages"
+             role="log"
+             aria-live="polite">
+
+            <div id="chat-welcome" class="chat-welcome">
+
+                <h1>What would you like to explore?</h1>
+
+                <p>
+                    Upload a document and start asking questions.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Message Composer -->
+
+        <div class="composer-container">
+
+            <form id="chat-form" class="chat-composer">
+
+                <div id="attached-documents"
+                     class="attached-documents">
+                </div>
+
+                <textarea
+                    id="message-input"
+                    placeholder="Ask anything..."
+                    aria-label="Your question"
+                    rows="2"
+                ></textarea>
+
+                <div class="composer-actions">
+
+                    <input
+                        type="file"
+                        id="document-input"
+                        accept=".pdf,.txt"
+                        multiple
+                        hidden
+                    >
+
+                    <button
+                        type="button"
+                        id="attach-btn"
+                        class="attach-button"
+                        aria-label="Attach documents"
+                    >
+
+                        <svg width="20" height="20"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.82-2.83l8.49-8.48"/>
+
+                        </svg>
+
+                        <span>Attach documents</span>
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="send-btn"
+                        class="send-button"
+                        aria-label="Send message"
+                        disabled
+                    >
+
+                        <svg width="20" height="20"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="M12 19V5"/>
+                            <path d="m5 12 7-7 7 7"/>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="chat-status" class="chat-footer">
+                Temporary guest session · Maximum 2 documents
+            </p>
+
+        </div>
+
     </section>
-    <section class="composer-wrap">
-      <div class="attachment" id="attachment" hidden></div>
-      <form class="composer" id="chat-form">
-        <div class="upload-wrap"><button class="icon-button plus" type="button" id="plus-button" aria-label="Attachment options" aria-expanded="false">+</button><div class="upload-menu" id="upload-menu" hidden><button type="button" id="upload-button">↑ &nbsp; Upload document</button></div></div>
-        <input type="file" id="file-input" accept=".pdf,application/pdf" hidden>
-        <textarea id="message-input" placeholder="Ask a question..." aria-label="Message" rows="1" maxlength="10000"></textarea>
-        <button class="send-button" id="send-button" type="submit" aria-label="Send message">➜</button>
-      </form>
-      <p class="footnote">Local workspace · PDF uploads up to 20 MB · Indexing coming next</p>
-    </section>
-  </main>
+
+</main>
+
+
+<!-- Screen 4: About Page -->
+
+<main id="about-page" class="screen">
+
+    <div class="privacy-content">
+
+        <h1 class="privacy-title">About ARAGS</h1>
+
+        <p class="privacy-description">
+            Advanced Retrieval-Augmented Generation System
+        </p>
+
+        <p class="privacy-description">
+            An experimental AI system designed to retrieve,
+            understand and answer questions from documents
+            using supporting evidence.
+        </p>
+
+        <button id="about-back-btn" class="primary-button">
+            Back to chat
+        </button>
+
+    </div>
+
+</main>
+
+
+<!-- Screen 5: Free Documents Page -->
+
+<main id="browse-page" class="screen">
+
+    <div class="privacy-content">
+
+        <h1 class="privacy-title">
+            Browse Free Documents
+        </h1>
+
+        <p class="privacy-description">
+            Explore our collection of sample documents.
+        </p>
+
+        <p class="privacy-warning">
+            Document library coming soon.
+        </p>
+
+        <button id="browse-back-btn" class="primary-button">
+            Back to chat
+        </button>
+
+    </div>
+
+</main>
+
+
 </body>
+
 </html>

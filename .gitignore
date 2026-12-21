@@ -1,31 +1,36 @@
-# Environment variables and secrets
+# Environment configuration
 .env
 .env.*
 !.env.example
 
-uploads/
-
-# Python virtual environments
-venv/
+# Virtual environments
 .venv/
-env/
-echoenv/
+venv/
 
-# Python cache and compiled files
+# Python caches
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-
-# Java compiled files
-*.class
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
 # macOS files
 .DS_Store
+__MACOSX/
 
-# IDE files
-.idea/
+# IDE configuration
 .vscode/
+.idea/
 
-# Logs
+# Generated outputs
+/*.json
+/*_source_code.txt
+
+# Storage and logs
+storage/
 *.log
+
+# Deployment build artifacts
+build/
+dist/
+*.egg-info/
