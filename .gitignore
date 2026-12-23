@@ -1,36 +1,96 @@
-# Environment configuration
+# ==========================================
+# ARAGS - Git Ignore Configuration
+# ==========================================
+
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
 
-# Virtual environments
+# Private keys and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+ssh-key*
+
+# Python virtual environments
 .venv/
 venv/
+env/
 
-# Python caches
+# Python cache
 __pycache__/
 *.py[cod]
+
+# Testing and linting cache
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.coverage
+htmlcov/
 
-# macOS files
-.DS_Store
-__MACOSX/
-
-# IDE configuration
-.vscode/
-.idea/
-
-# Generated outputs
-/*.json
-/*_source_code.txt
-
-# Storage and logs
-storage/
-*.log
-
-# Deployment build artifacts
+# Build artifacts
+*.egg-info/
 build/
 dist/
-*.egg-info/
+
+# Operating system files
+.DS_Store
+._*
+__MACOSX/
+
+# Local IDE settings
+.idea/
+.vscode/
+
+# Runtime data and backups
+/storage/
+/logs/
+/uploads/
+*.log
+
+# Database storage
+/qdrant_storage/
+/redis_data/
+
+# Downloaded AI models
+/models/
+/model_cache/
+/.cache/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+
+# Local development tooling
+/.github/modernize/
+
+# Private test documents
+/tests/ingestion_test_sample_pdfs/
+
+# Generated document analysis
+/pdf_analysis.json
+
+# Generated OCR results
+/advanced_paddle_ocr_test.json
+/converted_paddle_ocr_result.json
+/paddle_ocr_benchmark.json
+
+# Generated ingestion and chunking results
+/chunk_validation_result*.json
+/chunked_ingestion_result*.json
+/enriched_ingestion_result*.json
+/final_chunking_result*.json
+/final_ingestion_result*.json
+
+# Source code exports
+/conversation_integration_source.txt
+/frontend_source_code.txt
+/ocr_source_code.txt
+
+# Project archives
+/ARAGS*.zip
